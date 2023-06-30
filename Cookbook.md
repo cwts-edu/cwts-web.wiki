@@ -13,4 +13,4 @@ Newsletters are automatically populated from the list of files. The files are lo
    ```
 
    to generate a cover image for each PDF file.
-4. The newsletter page should automatically list the new issue in the newsletter page. Follow the rest of workflow to commit the changes to the website.
+4. The newsletter page should automatically list the new issue. Follow the rest of workflow to commit the changes to the website.
