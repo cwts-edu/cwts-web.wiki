@@ -14,3 +14,4 @@ In making the changes, you may find these information useful:
 
 1. [Identify which file to change](Where-to-Change)
 2. [Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+3. [Cookbook for common tasks](Cookbook)
