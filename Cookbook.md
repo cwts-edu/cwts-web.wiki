@@ -41,6 +41,44 @@ The file is in YAML format. The whole file is a list of items with 2 fields: `li
 The Carousel can show many items. But it is still recommended to remove out-of-date items to reduce the homepage download size. Remember to remove the images while removing the Carousel item.
 
 
+## Update Assembly (早會) page
+
+Assembly (早會) page shows upcoming topics of Assembly as well as links to past event recordings. The page is generated from [`/src/content/pages/zh/student-life/assembly.mdx`](https://github.com/cwts-edu/cwts-web/blob/master/src/content/pages/zh/student-life/assembly.mdx).
+
+The page is a MDX page, a Markdown page with the ability to add custom tags. We use this syntax to import tables in CSV format into the page:
+
+```xml
+<CsvTable csv={csvData("assembly/upcoming")} />
+
+<CsvTable csv={csvData("assembly/2023-H1")} />
+```
+
+The string inside `csvData` refers to the CSV files inside [`/src/data/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/data/csv/assembly).
+
+Read the [README file](https://github.com/cwts-edu/cwts-web/tree/master/src/data/csv/assembly) to understand how the CSV is transformed into a HTML table.
+
+### New semester
+
+Every semester a new CSV file should be created under [`/src/data/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/data/csv/assembly). And edit the file [`/src/content/pages/zh/student-life/assembly.mdx`](https://github.com/cwts-edu/cwts-web/blob/master/src/content/pages/zh/student-life/assembly.mdx) to insert the new table to the page.
+
+The new file should be named like [year]-H[1,2].csv. For example, for the 2nd half of year of 2023, name the table `2023-H2`. Use the name as the sheet name in the Google Sheet file. See below for how to edit the CSV file.
+
+### Edit CSV
+
+The CSV file should not be created or edited manually. Instead, edit [the Google Sheet file](https://docs.google.com/spreadsheets/d/1pMvDonk-NKsC9Ajvf651PXT50o9Z5prlQhMGcMXkLow/edit) and download the sheet with menu `File -> Download -> Comma Separated Values (.csv)`. Use the downloaded file to replace the files under [`/src/data/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/data/csv/assembly). Do not edit the CSV file directly. It is not easy to add rows in the CSV file. Editing the Google Sheet is much easier. If you edit CSV directly without editing the Google Sheet, it is likely to be overwritten by someone else who follows this workflow.
+
+The first row of the sheet should be the table header. The header and rows are transformed into a HTML table literally except columns named with `.video` suffix. The column with such suffix will become a link with video icon. The linked URL is the cell content in the CSV.
+
+Here is an example:
+
+| 日期       | 講員     | 主題             | 視頻/錄音.video                              | 視頻/錄音  |
+|----------|--------|----------------|------------------------------------------|--------|
+| 03/03/21 | 羅中華 師母 | 宣教士關懷 – 關懷的金字塔 |                                          | （版權内容） |
+| 02/24/21 | 羅一強 牧師 | 成為主的精兵         | https://player.vimeo.com/video/516512224 |        |
+
+Both column `視頻/錄音.video` and `視頻/錄音` will create `視頻/錄音` column in HTML table. The column `視頻/錄音.video` is converted to a link of video icon linking to the Vimeo video. Most rows should fill `視頻/錄音.video` column with Vimeo link. When you want to put text to the column, leave `視頻/錄音.video` column blank and put the text in `視頻/錄音` column.
+ 
+
 ## Job Posting
 
 New jobs can be added to [`/src/content/jobs`](https://github.com/cwts-edu/cwts-web/tree/master/src/content/jobs) directory.
