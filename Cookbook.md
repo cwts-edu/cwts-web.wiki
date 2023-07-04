@@ -41,6 +41,25 @@ The file is in YAML format. The whole file is a list of items with 2 fields: `li
 The Carousel can show many items. But it is still recommended to remove out-of-date items to reduce the homepage download size. Remember to remove the images while removing the Carousel item.
 
 
+## Job Posting
+
+New jobs can be added to [`/src/content/jobs`](https://github.com/cwts-edu/cwts-web/tree/master/src/content/jobs) directory.
+
+*  Name the file with posting date. If there are multiple posting in a single date, name them with `[date]-[number].md`.
+*  In the frontmatters, 3 fields are required
+   * `title` is title of course 
+   * `location` can be "City, State", e.g. "San Jose, CA", or any other location like "Shanghai, China"
+   * `date` is the job posting date. The postings are sorted by the date. The latest ones are on the top of the list.
+*  Then you can choose to set an addition field `file` to link the job posting to a PDF file. See below how to upload a PDF file.
+*  If `file` field is not set, the Markdown content after the frontmatters are shown when users click the job posting.
+
+We show job postings within one year from current date of website build date. But the job posting files are not deleted automatically. Please delete old posts that are more than 1 year old. Remember to delete the PDF files as well.
+
+### Upload job posting PDF
+
+Add your job posting to [`/public/docs/jobs`](https://github.com/cwts-edu/cwts-web/tree/master/public/docs/jobs) directory. Adding a date before the file name is recommended to make it easy to find the corresponding files when deleting the postings. Remove `public` prefix from the file path to set the `file` field. E.g. if the PDF file path is `/public/docs/jobs/2023-03-20-Cantonese-Pastor-RespQua.pdf`, set the `file` field to `/docs/jobs/2023-03-20-Cantonese-Pastor-RespQua.pdf`.
+
+
 ## Newsletter
 
 Newsletters are automatically populated from the list of files. The files are located in [`/public/docs/newsletter`](https://github.com/cwts-edu/cwts-web/tree/master/public/docs/newsletter). To publish a new issue, follow these steps:
