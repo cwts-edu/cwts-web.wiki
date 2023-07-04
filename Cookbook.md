@@ -1,5 +1,46 @@
 This document describes common tasks of content editing.
 
+## News and Carousel (slideshow)
+
+News and Carousel are shown in the homepage widget. To add a item in News or Carousel, please prepare
+
+1. An poster image
+2. The URL for users to visit
+3. Title and contents under the News item
+
+### Image preparation
+
+Put the image in `assets-original/news` or `assets-original/carousel` and follow [the instruction](https://github.com/cwts-edu/cwts-web/tree/master/assets-original) to generate the corresponding images in `public/images/news` or `public/images/carousel`. The tool generates the images with right size, format and compression. It is better to do it manually.
+
+If the tool's cropping doesn't look good, please crop the image manually into a roughly similar aspect ratio. Then run the tool to regenerate the images.
+
+### Change News
+
+News contents are located in [`src/content/news`](https://github.com/cwts-edu/cwts-web/tree/master/src/content/news).
+
+* Name the file with `[date]-[title].md`.
+*  All fields in the frontmatters are required.
+   * `title` is shown under the image
+   * `date` is used to sort the news items from latest to oldest. Only recent 4 items are shown
+   * `thumbnail` is the URL path of the image. Remove `public` prefix from the file path should work. E.g. if the image path is `public/images/news/lectureship-400x220.jpg` then set the `thumbnail` to `/images/news/lectureship-400x220.jpg`.
+   * `url` is the URL user will click and visit. Remove `https://www.cwts.edu` from the URL helps it work both in development and in production website. E.g. if the URL is `https://www.cwts.edu/zh/news-events/tan-lectureship/` set the `url` to `/zh/news-events/tan-lectureship/`.
+* The content after the frontmatters is shown with smaller font under the News title. Use [markdown paragraph](https://www.markdownguide.org/basic-syntax/#paragraphs-1) to make new line in the content.
+
+Only latest 4 News items can be shown. Older ones can be deleted. Remember to delete the related images.
+
+### Change Carousel (slideshow)
+
+The Carousel can be edited with [`src/data/carousel.yml`](https://github.com/cwts-edu/cwts-web/blob/master/src/data/carousel.yml).
+
+The file is in YAML format. The whole file is a list of items with 2 fields: `link` and `image`. The top ones are first to show in the Carousel.
+
+* Add a new item in the appropriate location in the list
+* Set the `image` field to the URL of the image. Remove `public` prefix from the file path should work. E.g. if the image path is `public/images/carousel/lectureship-banner.jpg` then set the `thumbnail` to `/images/carousel/lectureship-banner.jpg`.
+* Set the `link` field to the URL that users will click and visit. Remove `https://www.cwts.edu` from the URL helps it work both in development and in production website. E.g. if the URL is `https://www.cwts.edu/zh/news-events/tan-lectureship/` set the `url` to `/zh/news-events/tan-lectureship/`.
+
+The Carousel can show many items. But it is still recommended to remove out-of-date items to reduce the homepage download size. Remember to remove the images while removing the Carousel item.
+
+
 ## Newsletter
 
 Newsletters are automatically populated from the list of files. The files are located in [`/public/docs/newsletter`](https://github.com/cwts-edu/cwts-web/tree/master/public/docs/newsletter). To publish a new issue, follow these steps:
