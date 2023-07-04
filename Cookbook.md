@@ -103,7 +103,7 @@ Add your job posting to [`/public/docs/jobs`](https://github.com/cwts-edu/cwts-w
 Newsletters are automatically populated from the list of files. The files are located in [`/public/docs/newsletter`](https://github.com/cwts-edu/cwts-web/tree/master/public/docs/newsletter). To publish a new issue, follow these steps:
 
 1. Copy the new PDF file into [`/public/docs/newsletter`](https://github.com/cwts-edu/cwts-web/tree/master/public/docs/newsletter) folder.
-2. Rename the file in the format newsletter-[year][issue]. Issue can be A, B, C or D, representing the 4 issues in each quarter.
+2. Rename the file in the format newsletter-[year][issue]. Issue can be A, B, C or D, representing the 4 issues in each quarter. E.g. for 2023 third issue, name the file `newsletter-2023C.pdf`
 3. In the root of the project, run
 
    ```sh
