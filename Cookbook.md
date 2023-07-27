@@ -121,6 +121,9 @@ Add `.md` or `.mdx` files in `src/content/pages` will add new pages in the websi
 * The HTML file in corresponding directory
 * A link to the new page in the parent directory listing page
 * Listing of subdirectory (if there is any) below the content of the page
+* Breadcrumb links (links to the parent and ancestor pages)
+
+The link in the site menu system may not be automatically populated. See [Menu](#menu) section to see if the page can be automatically added to the menu.
 
 To create a new page, these information are needed:
 
@@ -172,3 +175,32 @@ The page content can be written in Markdown or HTML.
 
 A table of links to sub-pages is automatically added right after the page content. To avoid this behavior, set `showChildren: false` in the page frontmatter.
 
+
+## Menu
+
+Menu items are defined in `src/data/menu-en.yml` and `src/data/menu-zh.yml`. An item can be specified in 2 ways.
+
+Page-based menu item:
+
+```yaml
+page: path/to/the/page
+includeChildren: true
+noUrl: true
+```
+
+The value of `page` field is the path under `src/content/pages` without file extension name. The page title is used as the menu item name, and the page URL is the target of the menu link. Website building script will fail if a menu item refers to an non-existing page. So it is preferred way to link to internal pages to avoid typo.
+
+`includeChildren: true` can be set to add children of the page as sub-menu items.
+
+`noUrl: true` makes the link not clickable. For section level menu with children, we should always set it. Otherwise, touch device will not be able to open the menu without clicking the link.
+
+The second way is setting the menu item name and URL directly:
+
+```yaml
+name: Menu Item Name
+url: /path/to/the/url
+```
+
+The `url` can be anything, even to external sites. If `url` is missing, the menu item is not clickable.
+
+`children:` field specifies the sub-menu items manually. For page-based menu, `includeChildren: true` is preferred. The UI component, namely `src/components/header/MobileNavbar.astro` and `src/components/header/Navbar.astro`, will choose the right style to render the children. Currently we render up to 3 levels of menu items.
