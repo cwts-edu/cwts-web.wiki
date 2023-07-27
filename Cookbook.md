@@ -112,3 +112,63 @@ Newsletters are automatically populated from the list of files. The files are lo
 
    to generate a cover image for each PDF file.
 4. The newsletter page should automatically list the new issue. Follow the rest of workflow to commit the changes to the website.
+
+
+## Pages
+
+Add `.md` or `.mdx` files in `src/content/pages` will add new pages in the website. It is the most basic format of content pages. Once a page is added, the website will automatically create:
+
+* The HTML file in corresponding directory
+* A link to the new page in the parent directory listing page
+* Listing of subdirectory (if there is any) below the content of the page
+
+To create a new page, these information are needed:
+
+### File name
+
+Pick a place to put the new page. First pick the language, `zh` for Chinese or `en` for English. Then, pick a section. Choose from the 2 options below:
+
+1. Create a `.md` or `.mdx` file under the section you want to put
+2. Create a new directory, and add an `index.md` or `index.mdx` inside the directory
+
+Both will create the same outputs. But the second option makes it possible to add more sub-pages inside the new directory. If you are not sure, just choose option 1. Convert it into directory when needed.
+
+### Frontmatters
+
+The frontmatter of the page should look like
+
+```yaml
+---
+title: 信仰告白
+order: 101
+coverImage: "/images/covers/about/statement-of-faith.cover.jpg"
+thumbnail: "/images/covers/about/statement-of-faith.thumbnail.jpg"
+---
+```
+
+### Order
+
+The order is a number (could be a decimal). Pages in a same language are sorted globally. So we have a convention for the order number.
+
+The order number is a decimal number. The whole part represents the order of section and the first level of pages below the section level. The hundred digit is the section, and the ones and tens are page number (we need 2 digits in case there are more than 10 pages in a section). The page number 0 is for the section listing page (`index.md`). The fractional part is optional. If there are sub-pages, each level of sub-pages takes one digit in the fractional part.
+
+For example, `order: 201` means this page is the 1st page in the 2nd section. `order: 203.4` means this page is the 4th sub-page in the 3rd page of 2nd section. `order: 400` is the index page of 4th section.
+
+### Images
+
+`coverImage` refers to the background image under page title.
+
+![cover image example](https://i.imgur.com/In03SRK.png)
+
+`thumbnail` refers to the image in the parent directory listing page
+
+![thumbnail image example](https://i.imgur.com/u46yljw.png)
+
+Both images can be generated with the `process-images` tool. Put the original high-res image in `assets-original/covers` and follow the similar instruction in [image preparation section](#image-preparation). The tool will generate the images in the right size and brightness inside `public/images/covers/`. The same directory structure will be replicated from `assets-original/covers/` to `public/images/covers/`.
+
+### Page content
+
+The page content can be written in Markdown or HTML.
+
+A table of links to sub-pages is automatically added right after the page content. To avoid this behavior, set `showChildren: false` in the page frontmatter.
+
