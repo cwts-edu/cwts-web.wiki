@@ -1,3 +1,7 @@
+[![YouTube Video teaching how to edit the content within the browser](http://i3.ytimg.com/vi/5QudOQHCuYQ/hqdefault.jpg)](https://youtu.be/5QudOQHCuYQ)
+
+▶️Video tutorial: [How to edit the content within the browser](https://youtu.be/5QudOQHCuYQ)
+
 Here are the general steps to edit the content:
 
 1. File an new issue in [Issues tab](https://github.com/cwts-edu/cwts-web/issues)
