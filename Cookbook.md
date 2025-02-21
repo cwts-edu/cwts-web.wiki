@@ -100,6 +100,12 @@ Add your job posting to [`/public/docs/jobs`](https://github.com/cwts-edu/cwts-w
 
 ## Newsletter
 
+### Setup for the first time
+
+In order to run the `process-pdfs` script, 2 command line tools should be installed. [Download the Xpdf command line tools](https://www.xpdfreader.com/download.html) and put the binaries in your OS's PATH. Try to run `pdfinfo` and `pdftoppm` in your terminal to verify if the tool is successfully installed.
+
+### Add a new newsletter
+
 Newsletters are automatically populated from the list of files. The files are located in [`/public/docs/newsletter`](https://github.com/cwts-edu/cwts-web/tree/master/public/docs/newsletter). To publish a new issue, follow these steps:
 
 1. Copy the new PDF file into [`/public/docs/newsletter`](https://github.com/cwts-edu/cwts-web/tree/master/public/docs/newsletter) folder.
