@@ -102,7 +102,14 @@ Add your job posting to [`/public/docs/jobs`](https://github.com/cwts-edu/cwts-w
 
 ### Setup for the first time
 
-In order to run the `process-pdfs` script, 2 command line tools should be installed. [Download the Xpdf command line tools](https://www.xpdfreader.com/download.html) and put the binaries in your OS's PATH. Try to run `pdfinfo` and `pdftoppm` in your terminal to verify if the tool is successfully installed.
+In order to run the `process-pdfs` script, 2 command line tools, `pdfinfo` and `pdftoppm` should be installed. Both poppler and Xpdf provides these tools. But we only support poppler. Here is how to install the tools:
+
+1. Download the latest binary release from [poppler windows release](https://github.com/oschwartz10612/poppler-windows/releases). For example: [Release-24.08.0-0.zip](https://github.com/oschwartz10612/poppler-windows/releases/download/v24.08.0-0/Release-24.08.0-0.zip)
+2. Extract the zip file somewhere.
+3. Go into the extracted folder, find `poppler-version > Library > bin` folder.
+4. Find a permanent location to put your tools. For example, `C:\poppler`. Copy all the files in bin folder into the folder you choose.
+5. Follow [the instruction to add the folder](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/ ), `C:\poppler` in the example, to PATH environment variable.
+6. Open a terminal. Try to run `pdfinfo` and `pdftoppm` in your terminal to verify if the tool is successfully installed.
 
 ### Add a new newsletter
 
