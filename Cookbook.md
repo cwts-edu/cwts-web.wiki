@@ -30,7 +30,7 @@ Only latest 4 News items can be shown. Older ones can be deleted. Remember to de
 
 ### Change Carousel (slideshow)
 
-The Carousel can be edited with [`src/data/carousel.yml`](https://github.com/cwts-edu/cwts-web/blob/master/src/data/carousel.yml).
+The Carousel can be edited with [`src/content/homepage/carousel.yml`](https://github.com/cwts-edu/cwts-web/blob/master/src/content/homepage/carousel.yml).
 
 The file is in YAML format. The whole file is a list of items with 2 fields: `link` and `image`. The top ones are first to show in the Carousel.
 
@@ -53,19 +53,19 @@ The page is a MDX page, a Markdown page with the ability to add custom tags. We 
 <CsvTable csv={csvData("assembly/2023-H1")} />
 ```
 
-The string inside `csvData` refers to the CSV files inside [`/src/data/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/data/csv/assembly).
+The string inside `csvData` refers to the CSV files inside [`/src/content/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/content/csv/assembly).
 
 Read the [README file](https://github.com/cwts-edu/cwts-web/tree/master/src/data/csv/assembly) to understand how the CSV is transformed into a HTML table.
 
 ### New semester
 
-Every semester a new CSV file should be created under [`/src/data/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/data/csv/assembly). And edit the file [`/src/content/pages/zh/student-life/assembly.mdx`](https://github.com/cwts-edu/cwts-web/blob/master/src/content/pages/zh/student-life/assembly.mdx) to insert the new table to the page.
+Every semester a new CSV file should be created under [`/src/content/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/content/csv/assembly). And edit the file [`/src/content/pages/zh/student-life/assembly.mdx`](https://github.com/cwts-edu/cwts-web/blob/master/src/content/pages/zh/student-life/assembly.mdx) to insert the new table to the page.
 
 The new file should be named like [year]-H[1,2].csv. For example, for the 2nd half of year of 2023, name the table `2023-H2`. Use the name as the sheet name in the Google Sheet file. See below for how to edit the CSV file.
 
 ### Edit CSV
 
-The CSV file should not be created or edited manually. Instead, edit [the Google Sheet file](https://docs.google.com/spreadsheets/d/1pMvDonk-NKsC9Ajvf651PXT50o9Z5prlQhMGcMXkLow/edit) and download the sheet with menu `File -> Download -> Comma Separated Values (.csv)`. Use the downloaded file to replace the files under [`/src/data/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/data/csv/assembly). Do not edit the CSV file directly. It is not easy to add rows in the CSV file. Editing the Google Sheet is much easier. If you edit CSV directly without editing the Google Sheet, it is likely to be overwritten by someone else who follows this workflow.
+The CSV file should not be created or edited manually. Instead, edit [the Google Sheet file](https://docs.google.com/spreadsheets/d/1pMvDonk-NKsC9Ajvf651PXT50o9Z5prlQhMGcMXkLow/edit) and download the sheet with menu `File -> Download -> Comma Separated Values (.csv)`. Use the downloaded file to replace the files under [`/src/content/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/content/csv/assembly). Do not edit the CSV file directly. It is not easy to add rows in the CSV file. Editing the Google Sheet is much easier. If you edit CSV directly without editing the Google Sheet, it is likely to be overwritten by someone else who follows this workflow.
 
 The first row of the sheet should be the table header. The header and rows are transformed into a HTML table literally except columns named with `.video` suffix. The column with such suffix will become a link with video icon. The linked URL is the cell content in the CSV.
 
@@ -191,7 +191,7 @@ A table of links to sub-pages is automatically added right after the page conten
 
 ## Menu
 
-Menu items are defined in `src/data/menu-en.yml` and `src/data/menu-zh.yml`. An item can be specified in 2 ways.
+Menu items are defined in `src/content/menu/en.yml` and `src/content/menu/zh.yml`. An item can be specified in 2 ways.
 
 Page-based menu item:
 
