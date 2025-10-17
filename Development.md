@@ -64,3 +64,26 @@ All commands are run from the root of the project, from a terminal:
 | `npm run preview`      | Preview your build locally, before deploying     |
 | `npm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro --help` | Get help using the Astro CLI                     |
+
+### Project Structure
+
+<dl>
+<dt>src/pages</dt>
+<dd>Static routing and dynamic routing, e.g. homepage</dd>
+<dt>src/layouts</dt>
+<dd>Page template components</dd>
+<dt>src/components</dt>
+<dd>Reusable components used in pages and layouts</dd>
+<dt>src/content</dt>
+<dd>Content collections, e.g. sub-section pages, faculty bio, and configuration data files (YAML, CSV)</dd>
+<dt>src/scripts</dt>
+<dd>Client-side scripts</dd>
+<dt>src/libs</dt>
+<dd>Server-side scripts</dd>
+<dt>src/icons</dt>
+<dd>Icon svg files used by Icon component. They are included in html inline.</dd>
+<dt>src/assets</dt>
+<dd>Images and CSS imported by Astro. They will be optimized by Astro.</dd>
+<dt>public</dt>
+<dd>Static files</dd>
+</dl>
