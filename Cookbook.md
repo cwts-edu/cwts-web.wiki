@@ -55,28 +55,55 @@ The page is a MDX page, a Markdown page with the ability to add custom tags. We 
 
 The string inside `csvData` refers to the CSV files inside [`/src/content/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/content/csv/assembly).
 
-Read the [README file](https://github.com/cwts-edu/cwts-web/tree/master/src/data/csv/assembly) to understand how the CSV is transformed into a HTML table.
+Read the [README file](https://github.com/cwts-edu/cwts-web/tree/master/src/content/csv/assembly/README) to understand how the CSV is transformed into a HTML table.
+
+---
+
+### Syncing Data (Recommended Automated Way)
+
+Instead of manually downloading and renaming files, you can use the built-in synchronization tool:
+
+1. **Edit the Spreadsheet**: Open [the Google Sheet file](https://docs.google.com/spreadsheets/d/1pMvDonk-NKsC9Ajvf651PXT50o9Z5prlQhMGcMXkLow/edit) and make your changes.
+2. **Run the Sync Command**: In your terminal, run:
+   ```bash
+   npm run sync-assembly
+   ```
+3. **Commit Changes**: The script will automatically update all CSV files in `/src/content/csv/assembly/`. Simply commit these changes to GitHub to trigger the site deployment.
+
+> [!NOTE]
+> The script automatically removes redundant quotes and empty trailing rows/columns, ensuring the codebase stays clean.
+
+---
 
 ### New semester
 
 Every semester a new CSV file should be created under [`/src/content/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/content/csv/assembly). And edit the file [`/src/content/pages/zh/student-life/assembly.mdx`](https://github.com/cwts-edu/cwts-web/blob/master/src/content/pages/zh/student-life/assembly.mdx) to insert the new table to the page.
 
-The new file should be named like [year]-H[1,2].csv. For example, for the 2nd half of year of 2023, name the table `2023-H2`. Use the name as the sheet name in the Google Sheet file. See below for how to edit the CSV file.
+1. **Name the file**: Use the format `[year]-H[1,2].csv`. For example, for the 2nd half of 2023, the file should be `2023-H2.csv`.
+2. **Setup in Google Sheets**: Create or ensure there is a sheet named exactly after the file (e.g., `2023-H2`).
+3. **Sync**: Run the sync command mentioned above to pull the new sheet into the project.
 
-### Edit CSV
+---
 
-The CSV file should not be created or edited manually. Instead, edit [the Google Sheet file](https://docs.google.com/spreadsheets/d/1pMvDonk-NKsC9Ajvf651PXT50o9Z5prlQhMGcMXkLow/edit) and download the sheet with menu `File -> Download -> Comma Separated Values (.csv)`. Use the downloaded file to replace the files under [`/src/content/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/content/csv/assembly). Do not edit the CSV file directly. It is not easy to add rows in the CSV file. Editing the Google Sheet is much easier. If you edit CSV directly without editing the Google Sheet, it is likely to be overwritten by someone else who follows this workflow.
+### Manual Backup (If automation is unavailable)
+
+If you cannot run the sync command, you can still update files manually:
+
+1. Edit [the Google Sheet file](https://docs.google.com/spreadsheets/d/1pMvDonk-NKsC9Ajvf651PXT50o9Z5prlQhMGcMXkLow/edit).
+2. Download the sheet via menu `File -> Download -> Comma Separated Values (.csv)`.
+3. Use the downloaded file to replace the corresponding file under [`/src/content/csv/assembly`](https://github.com/cwts-edu/cwts-web/tree/master/src/content/csv/assembly).
+4. **Important**: Ensure the filename matches (e.g., `upcoming.csv` or `2023-H2.csv`).
+
+### CSV Format Requirements
 
 The first row of the sheet should be the table header. The header and rows are transformed into a HTML table literally except columns named with `.video` suffix. The column with such suffix will become a link with video icon. The linked URL is the cell content in the CSV.
-
-Here is an example:
 
 | 日期       | 講員     | 主題             | 視頻/錄音.video                              | 視頻/錄音  |
 |----------|--------|----------------|------------------------------------------|--------|
 | 03/03/21 | 羅中華 師母 | 宣教士關懷 – 關懷的金字塔 |                                          | （版權内容） |
 | 02/24/21 | 羅一強 牧師 | 成為主的精兵         | https://player.vimeo.com/video/516512224 |        |
 
-Both column `視頻/錄音.video` and `視頻/錄音` will create `視頻/錄音` column in HTML table. The column `視頻/錄音.video` is converted to a link of video icon linking to the Vimeo video. Most rows should fill `視頻/錄音.video` column with Vimeo link. When you want to put text to the column, leave `視頻/錄音.video` column blank and put the text in `視頻/錄音` column.
+Both column `視頻/錄音.video` and `視頻/錄音` will create `視頻/錄音` column in HTML table. Most rows should fill `視頻/錄音.video` column with a Vimeo link.
  
 
 ## Job Posting
